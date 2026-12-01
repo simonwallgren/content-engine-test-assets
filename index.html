@@ -457,7 +457,7 @@ button.chip.av { text-decoration: line-through; text-decoration-thickness: 1px }
     forslag.appendChild(inre);
   }
   function visaForslag(v) {
-    if (v) { visaLista(false); ritaForslag(); forslag.scrollTop = 0; }
+    if (v) { if (dagVal === 0 && new Date().getHours() >= 18) dagVal = 1; visaLista(false); ritaForslag(); forslag.scrollTop = 0; }  /* på kvällen visas morgondagen */
     forslag.hidden = !v; forslagKnapp.setAttribute("aria-expanded", v ? "true" : "false");
   }
   forslagKnapp.onclick = function () { visaForslag(forslag.hidden); };
