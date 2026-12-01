@@ -111,6 +111,28 @@ button.chip.av { text-decoration: line-through; text-decoration-thickness: 1px }
 .rund { position: absolute; z-index: 1000; right: calc(56px + env(safe-area-inset-right, 0px)); bottom: calc(26px + env(safe-area-inset-bottom, 0px)); width: 48px; height: 48px; border-radius: 50%; border: 2.5px solid #fff;
   background: var(--m-akt); display: grid; place-items: center; padding: 0; cursor: pointer; box-shadow: 0 1px 6px rgba(18, 34, 43, .4) }
 .rund svg { width: 25px; height: 25px; fill: #fff }
+.rund.inkop { right: auto; left: calc(12px + env(safe-area-inset-left, 0px)); background: var(--m-butik) }
+.rund.inkop svg { fill: none; stroke: #fff; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round }
+.rund.inkop b { position: absolute; top: -5px; right: -5px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--m-akt); color: #fff; border: 2px solid #fff; box-sizing: border-box; font: 700 11.5px/16px var(--typ); text-align: center }
+.nyrad { display: flex; gap: 8px }
+.nyrad input { flex: 1; min-width: 0; border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 10px 12px; font-size: 16px; color: var(--ink) }
+.varor { list-style: none; margin: 0; padding: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden }
+.varor:empty { display: none }
+.varor li + li { border-top: 1px solid var(--line) }
+.vrad { display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 12px }
+.vrad input[type="checkbox"] { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--m-butik) }
+.vtext { flex: 1; min-width: 0; border: 0; background: none; font-size: 16px; font-weight: 600; color: var(--ink); padding: 6px 2px; border-radius: 6px }
+.kopt .vtext { text-decoration: line-through; color: var(--muted); font-weight: 500 }
+.var { flex: none; border: 1.5px solid var(--butik); color: var(--butik); background: none; border-radius: 999px; padding: 6px 12px; font-weight: 700; font-size: 13.5px; cursor: pointer }
+.var[aria-expanded="true"] { background: var(--butik); color: var(--panel) }
+.bort { flex: none; width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--chip); font-size: 19px; line-height: 1; cursor: pointer }
+.gissning { padding: 2px 12px 12px 12px; display: grid; gap: 7px }
+.gissning p { margin: 0; font-size: 14px; max-width: 60ch }
+.gissning p.fa { font-size: 12.5px; color: var(--muted) }
+.gissning .butik { display: grid; gap: 1px; text-align: left; border: 1px solid var(--line); background: var(--bg); border-radius: 10px; padding: 8px 11px; cursor: pointer }
+.gissning .butik strong { color: var(--c); font-weight: 700; overflow-wrap: anywhere }
+.gissning .butik small { color: var(--muted); font-size: 12.5px }
+.gissning .mer { justify-self: start; padding: 6px 13px; font-size: 13.5px }
 .rund.kok { right: calc(112px + env(safe-area-inset-right, 0px)); background: var(--m-mat) }
 .rund.kok svg { width: 23px; height: 23px }
 .rund.kok i { position: absolute; top: -3px; right: -3px; width: 15px; height: 15px; border-radius: 50%; background: var(--m-akt); border: 2.5px solid #fff; box-sizing: border-box; display: none }
@@ -174,12 +196,14 @@ button.chip.av { text-decoration: line-through; text-decoration-thickness: 1px }
       <button type="button" data-hopp="es">Espargos</button>
       <button type="button" data-hopp="pl">Pedra de Lume</button>
     </nav>
+    <button class="rund inkop" id="inkopKnapp" type="button" aria-expanded="false" aria-controls="inkop" aria-label="Inköpslista" title="Inköpslista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.2l1.7 1.7 3-3.2M12 6.5h8.5M3.5 12.2l1.7 1.7 3-3.2M12 12.5h8.5M5.3 18.5h.01M12 18.5h8.5"/></svg><b hidden></b></button>
     <button class="rund kok" id="kokKnapp" type="button" aria-expanded="false" aria-controls="kokval" aria-label="Filtrera på kök" title="Filtrera på kök"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5v4.2c0 1 .7 1.8 1.6 2V14.5h1.3V7.7c.9-.2 1.6-1 1.6-2V1.5H7.4v3.8H6.9V1.5H5.6v3.8h-.5V1.5zm6.2 0c-1 .9-1.6 2.5-1.6 4.4v2.6h1.6v6h1.4v-13z"/></svg><i></i></button>
     <div class="kokval" id="kokval" role="group" aria-label="Välj kök" hidden></div>
     <button class="rund" id="forslagKnapp" type="button" aria-expanded="false" aria-controls="forslag" aria-label="Förslag för dagen" title="Förslag för dagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4.2 12.6c.5.4.8.9.8 1.5V17a1 1 0 0 0 1 1h4.8a1 1 0 0 0 1-1v-.9c0-.6.3-1.1.8-1.5A7 7 0 0 0 12 2z"/><path d="M9.2 19.6h5.6v.7a1.7 1.7 0 0 1-1.7 1.7h-2.2a1.7 1.7 0 0 1-1.7-1.7z"/></svg></button>
     <section class="blad" id="blad" aria-live="polite" hidden></section>
     <section class="lista" id="lista" hidden></section>
     <section class="lista" id="forslag" hidden></section>
+    <section class="lista" id="inkop" hidden></section>
   </div>
 </div>
 <script src="leaflet.js"></script>
@@ -338,7 +362,7 @@ button.chip.av { text-decoration: line-through; text-decoration-thickness: 1px }
     });
     lista.appendChild(inre);
   }
-  function visaLista(v) { if (v) { ritaLista(); var fo = $("forslag"); if (fo && !fo.hidden) { fo.hidden = true; $("forslagKnapp").setAttribute("aria-expanded", "false"); } } lista.hidden = !v; listaKnapp.setAttribute("aria-expanded", v ? "true" : "false"); listaKnapp.textContent = v ? "Karta" : "Lista"; if (v) lista.scrollTop = 0; }
+  function visaLista(v) { if (v) { var ik = $("inkop"); if (ik && !ik.hidden) { ik.hidden = true; $("inkopKnapp").setAttribute("aria-expanded", "false"); } ritaLista(); var fo = $("forslag"); if (fo && !fo.hidden) { fo.hidden = true; $("forslagKnapp").setAttribute("aria-expanded", "false"); } } lista.hidden = !v; listaKnapp.setAttribute("aria-expanded", v ? "true" : "false"); listaKnapp.textContent = v ? "Karta" : "Lista"; if (v) lista.scrollTop = 0; }
   listaKnapp.onclick = function () { visaLista(lista.hidden); };
   function filterAndrat(c) {
     var chip = document.querySelector('.chip[data-cat="' + c + '"]'); chip.classList.toggle("av", fil[c] === "av");
@@ -521,10 +545,106 @@ button.chip.av { text-decoration: line-through; text-decoration-thickness: 1px }
     forslag.appendChild(inre);
   }
   function visaForslag(v) {
-    if (v) { visaKokval(false); if (dagVal === 0 && new Date().getHours() >= 18) dagVal = 1; visaLista(false); ritaForslag(); forslag.scrollTop = 0; }  /* på kvällen visas morgondagen */
+    if (v) { var ik = $("inkop"); if (ik && !ik.hidden) { ik.hidden = true; $("inkopKnapp").setAttribute("aria-expanded", "false"); } visaKokval(false); if (dagVal === 0 && new Date().getHours() >= 18) dagVal = 1; visaLista(false); ritaForslag(); forslag.scrollTop = 0; }  /* på kvällen visas morgondagen */
     forslag.hidden = !v; forslagKnapp.setAttribute("aria-expanded", v ? "true" : "false");
   }
   forslagKnapp.onclick = function () { visaForslag(forslag.hidden); };
+
+  /* Inköpslista: sparas i telefonen. Knappen "Var?" gissar butik utifrån butikstyperna på kartan. */
+  var FRO = [{"id": "s1", "t": "Floaties till barnen"}];
+  var inkop = $("inkop"), inkopKnapp = $("inkopKnapp"), ink = { items: [], sedda: [] }, oppenVar = null;
+  try { var sp = JSON.parse(localStorage.getItem("sal-inkop") || "null"); if (sp && sp.items) ink = { items: sp.items, sedda: sp.sedda || [] }; } catch (e) {}
+  /* Det Claude lägger in i sidan kommer med en gång per telefon, och kommer inte tillbaka om man tar bort det. */
+  FRO.forEach(function (f) { if (ink.sedda.indexOf(f.id) < 0) { ink.sedda.push(f.id); ink.items.push({ id: f.id, t: f.t, k: 0 }); } });
+  function sparaInk() { try { localStorage.setItem("sal-inkop", JSON.stringify(ink)); } catch (e) {} var n = ink.items.filter(function (x) { return !x.k; }).length, b = inkopKnapp.querySelector("b"); b.textContent = n || ""; b.hidden = !n; }
+  function butiker(villkor, n) {
+    var ps = DATA.filter(villkor);
+    ps.sort(function (a, b) { return ((b.k === "huang" ? 1 : 0) - (a.k === "huang" ? 1 : 0)) || ((a.ort === "Santa Maria" ? 0 : 1) - (b.ort === "Santa Maria" ? 0 : 1)) || ((b.text ? 1 : 0) - (a.text ? 1 : 0)) || ((a.namn === a.sort ? 1 : 0) - (b.namn === b.sort ? 1 : 0)) || a.namn.localeCompare(b.namn, "sv"); });
+    return ps.slice(0, n);
+  }
+  function kines(p) { return p.cat === "klader" && p.sort === "Kinesisk butik"; }
+  function bs(sorter) { return function (p) { return p.cat === "butik" && sorter.indexOf(p.sort) >= 0; }; }
+  function bg(grupp) { return function (p) { return p.cat === "butik" && p.g && p.g.indexOf(grupp) >= 0; }; }
+  var GISSA = [
+    [/floatie|armpuff|simring|badring|simdyna|flytv|cyklop|snorkel|badleksak|sandleksak|strandleksak|hink|spade|badboll|luftmadrass|simglas/i,
+      "Bad- och strandsaker brukar finnas i de kinesiska allmänbutikerna och i souvenirbutikerna längs gågatan.", function () { return butiker(kines, 3).concat(butiker(bg("souvenir"), 2)); }],
+    [/leksak|boll|docka|pussel|spel\b|lego|gosedjur/i, "Leksaker: de kinesiska allmänbutikerna är det säkraste kortet. I Espargos finns en leksaksbutik.", function () { return butiker(kines, 3).concat(butiker(bs(["Leksaker"]), 1)); }],
+    [/solkr|solskydd|after ?sun|aloe|mygg|plåster|alvedon|ipren|medicin|feber|termometer|vätskeers|ögondropp|nässpray|hostmedicin|allergi|sårtvätt/i,
+      "Apoteket först. Solkräm och myggmedel finns också i mataffärerna, men är dyrt på ön.", function () { return butiker(bs(["Apotek"]), 2).concat(butiker(bs(["Mataffär"]), 2)); }],
+    [/blöj|våtserv|välling|barnmat|nappflask|napp\b|ersättning/i, "Mataffärerna har blöjor och barnmat. Apoteket har det också.", function () { return butiker(bs(["Mataffär"]), 3).concat(butiker(bs(["Apotek"]), 1)); }],
+    [/bröd|bulle|bullar|kaka|kakor|tårta|croissant/i, "Bageri, annars mataffären.", function () { return butiker(bg("bageri"), 3).concat(butiker(bs(["Mataffär"]), 1)); }],
+    [/sko\b|skor|sandal|badsko|flip.?flop|toffl/i, "Skobutiker och de kinesiska allmänbutikerna. Badskor går också att hyra vid Shark Bay.", function () { return butiker(function (p) { return p.cat === "klader" && p.sort === "Skobutik"; }, 2).concat(butiker(kines, 2)); }],
+    [/kläd|t-?shirt|tröj|shorts|klänning|byx|hatt|keps|badkl|baddräkt|badbyx|uv-|strump|underkl|sjal|hijab|väska|ryggsäck|solglas|handduk|pyjamas/i,
+      "Billigast i de kinesiska butikerna och i Espargos. Välj Kläder: billigt på kartan för fler.", function () { return butiker(kines, 3).concat(butiker(function (p) { return p.cat === "klader" && p.g && p.g.indexOf("billigt") >= 0 && p.sort !== "Kinesisk butik"; }, 2)); }],
+    [/sim-?kort|\bsim\b|surf|laddare|sladd|kabel|powerbank|hörlur|adapter|batteri|minneskort|mobil/i, "Mobilbutikerna har SIM-kort. Laddare och sladdar finns i elektronikbutiker och kinesiska allmänbutiker.",
+      function () { return butiker(bs(["Mobil och SIM-kort", "Elektronik", "Datorer"]), 3).concat(butiker(kines, 1)); }],
+    [/souvenir|present|magnet|vykort|smycke|hantverk|tavla|minne/i, "Souvenirbutikerna och marknaden. Pruta i stånden.", function () { return butiker(bg("souvenir"), 3).concat(butiker(function (p) { return p.cat === "klader" && p.sort === "Marknad"; }, 1)); }],
+    [/kontant|pengar|uttag|euro|escudo|bankomat/i, "Bankomat. Euro går ofta att betala med.", function () { return butiker(bs(["Bankomat"]), 4); }],
+    [/penna|pennor|papper|ritblock|krit|målarbok|bok\b|böcker|tejp|sax/i, "Pappershandel eller bokhandel, annars de kinesiska allmänbutikerna.", function () { return butiker(bs(["Pappershandel", "Bokhandel"]), 2).concat(butiker(kines, 2)); }],
+    [/vatten|frukt|mellanmål|snacks|kex|juice|mjölk|yoghurt|mat\b|godis|kaffe|\bte\b|socker|ris|pasta|ägg|ost|smör|banan|äpple|chips|läsk|glass|müsli|flingor/i,
+      "Mataffär eller närbutik.", function () { return butiker(bs(["Mataffär"]), 3).concat(butiker(bs(["Närbutik"]), 1)); }],
+    [/tandborst|tandkräm|schampo|tvål|deo|balsam|rakhyvel|bindor|tampong|toalettpapper|servett/i, "Mataffärerna har hygienartiklar. Apoteket har det också.", function () { return butiker(bs(["Mataffär"]), 3).concat(butiker(bs(["Apotek"]), 1)); }],
+    [/tvättmedel|tvätta|tvätt\b/i, "Tvättinrättning.", function () { return butiker(bs(["Tvätt"]), 2); }]
+  ];
+  function gissa(text) {
+    for (var i = 0; i < GISSA.length; i++) if (GISSA[i][0].test(text)) return { varfor: GISSA[i][1], ps: GISSA[i][2]() };
+    return { varfor: "Jag känner inte igen saken. De kinesiska allmänbutikerna har lite av allt, och mataffärerna har det vardagliga.", ps: butiker(kines, 3).concat(butiker(bs(["Mataffär"]), 2)) };
+  }
+  function ritaInkop() {
+    inkop.textContent = "";
+    var inre = el("div", "inre"), topp = el("div", "topp");
+    topp.appendChild(el("h2", null, "Inköpslista"));
+    var x = el("button", "knapp", "Till kartan"); x.type = "button"; x.onclick = function () { visaInkop(false); }; topp.appendChild(x); inre.appendChild(topp);
+    var fo = el("form", "nyrad"), inp = el("input"), lagg = el("button", "nytt", "Lägg till");
+    inp.type = "text"; inp.placeholder = "Vad behöver ni köpa?"; inp.setAttribute("aria-label", "Ny sak att köpa"); inp.maxLength = 80; inp.enterKeyHint = "done"; lagg.type = "submit";
+    fo.appendChild(inp); fo.appendChild(lagg);
+    fo.onsubmit = function (e) { e.preventDefault(); var t = inp.value.trim(); if (!t) return; ink.items.push({ id: "e" + Date.now(), t: t, k: 0 }); sparaInk(); ritaInkop(); var ny = inkop.querySelector(".nyrad input"); if (ny) ny.focus(); };
+    inre.appendChild(fo);
+    if (!ink.items.length) inre.appendChild(el("p", "med", "Listan är tom. Skriv något ovan."));
+    var ul = el("ul", "varor");
+    ink.items.forEach(function (it) {
+      var li = el("li", it.k ? "kopt" : ""), rad = el("div", "vrad"), cb = el("input"), tx = el("input", "vtext"), varK = el("button", "var", "Var?"), bort = el("button", "bort", "×");
+      cb.type = "checkbox"; cb.checked = !!it.k; cb.setAttribute("aria-label", "Köpt: " + it.t);
+      cb.onchange = function () { it.k = cb.checked ? 1 : 0; li.classList.toggle("kopt", !!it.k); sparaInk(); };
+      tx.type = "text"; tx.value = it.t; tx.maxLength = 80; tx.setAttribute("aria-label", "Ändra texten");
+      tx.oninput = function () { it.t = tx.value; sparaInk(); };
+      tx.onblur = function () { if (!tx.value.trim()) { ink.items = ink.items.filter(function (y) { return y !== it; }); sparaInk(); ritaInkop(); } };
+      varK.type = "button"; varK.setAttribute("aria-expanded", oppenVar === it.id ? "true" : "false"); varK.setAttribute("aria-label", "Var kan man köpa " + it.t + "?");
+      varK.onclick = function () { oppenVar = oppenVar === it.id ? null : it.id; ritaInkop(); };
+      bort.type = "button"; bort.setAttribute("aria-label", "Ta bort " + it.t);
+      bort.onclick = function () { ink.items = ink.items.filter(function (y) { return y !== it; }); if (oppenVar === it.id) oppenVar = null; sparaInk(); ritaInkop(); };
+      rad.appendChild(cb); rad.appendChild(tx); rad.appendChild(varK); rad.appendChild(bort); li.appendChild(rad);
+      if (oppenVar === it.id) {
+        var g = gissa(it.t), ruta = el("div", "gissning");
+        ruta.appendChild(el("p", null, g.varfor));
+        var sedd = {};
+        g.ps.forEach(function (p) {
+          if (sedd[p.id]) return; sedd[p.id] = 1;
+          var b = el("button", "butik c-" + p.cat); b.type = "button"; b.appendChild(el("strong", null, p.namn)); b.appendChild(el("small", null, [p.namn === p.sort ? "" : p.sort, p.ort, p.niva].filter(Boolean).join(" · ")));
+          b.onclick = function () { visaInkop(false); visaPlats(p); };
+          ruta.appendChild(b);
+        });
+        var sok = el("a", "mer", "Sök på Google Maps"); sok.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(it.t + " Santa Maria Sal Cabo Verde"); sok.target = "_blank"; sok.rel = "noopener"; ruta.appendChild(sok);
+        ruta.appendChild(el("p", "fa", "En gissning efter butikstyp. Ingen butiks sortiment är kontrollerat."));
+        li.appendChild(ruta);
+      }
+      ul.appendChild(li);
+    });
+    inre.appendChild(ul);
+    if (ink.items.some(function (y) { return y.k; })) {
+      var rensa = el("button", "knapp", "Ta bort det som är köpt"); rensa.type = "button"; rensa.style.justifySelf = "start";
+      rensa.onclick = function () { ink.items = ink.items.filter(function (y) { return !y.k; }); sparaInk(); ritaInkop(); };
+      inre.appendChild(rensa);
+    }
+    inre.appendChild(el("p", "med", "Listan sparas i den här telefonen. Den delas inte mellan telefoner."));
+    inkop.appendChild(inre);
+  }
+  function visaInkop(v) {
+    if (v) { visaLista(false); if (!forslag.hidden) visaForslag(false); visaKokval(false); ritaInkop(); inkop.scrollTop = 0; }
+    inkop.hidden = !v; inkopKnapp.setAttribute("aria-expanded", v ? "true" : "false");
+  }
+  inkopKnapp.onclick = function () { visaInkop(inkop.hidden); };
+  sparaInk();
 
   if (!window.L) {
     var f = el("div", "fel", "Kartan gick inte att ladda. Listan fungerar ändå."); $("map").appendChild(f); visaLista(true); return;
