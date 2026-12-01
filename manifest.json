@@ -1,0 +1,20 @@
+{
+ "name": "Familjekarta Sal",
+ "short_name": "Sal",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#F3F6F7",
+ "theme_color": "#17232A",
+ "icons": [
+  {
+   "src": "ikon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
