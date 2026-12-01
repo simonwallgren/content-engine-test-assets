@@ -158,7 +158,7 @@ button.chip.av { text-decoration: line-through; text-decoration-thickness: 1px }
       <button type="button" data-hopp="es">Espargos</button>
       <button type="button" data-hopp="pl">Pedra de Lume</button>
     </nav>
-    <button class="rund" id="forslagKnapp" type="button" aria-expanded="false" aria-controls="forslag" aria-label="Förslag för dagen" title="Förslag för dagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2.5l2.1 5.4 5.4 2.1-5.4 2.1L10 17.5l-2.1-5.4L2.5 10l5.4-2.1z"/><path d="M18.2 13.5l1 2.3 2.3 1-2.3 1-1 2.3-1-2.3-2.3-1 2.3-1z"/></svg></button>
+    <button class="rund" id="forslagKnapp" type="button" aria-expanded="false" aria-controls="forslag" aria-label="Förslag för dagen" title="Förslag för dagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4.2 12.6c.5.4.8.9.8 1.5V17a1 1 0 0 0 1 1h4.8a1 1 0 0 0 1-1v-.9c0-.6.3-1.1.8-1.5A7 7 0 0 0 12 2z"/><path d="M9.2 19.6h5.6v.7a1.7 1.7 0 0 1-1.7 1.7h-2.2a1.7 1.7 0 0 1-1.7-1.7z"/></svg></button>
     <section class="blad" id="blad" aria-live="polite" hidden></section>
     <section class="lista" id="lista" hidden></section>
     <section class="lista" id="forslag" hidden></section>
@@ -673,6 +673,6 @@ button.chip.av { text-decoration: line-through; text-decoration-thickness: 1px }
     b.onclick = function () { var h = b.dataset.hopp; avmarkera(); if (h === "on") map.fitBounds(ON, { animate: false }); else map.setView(HOPP[h][0], HOPP[h][1], { animate: false }); };
   });
   window.addEventListener("resize", function () { map.invalidateSize(); });
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
+  if ("serviceWorker" in navigator) { var hadeSW = !!navigator.serviceWorker.controller, laddatOm = false; navigator.serviceWorker.addEventListener("controllerchange", function () { if (hadeSW && !laddatOm) { laddatOm = true; location.reload(); } }); navigator.serviceWorker.register("sw.js").catch(function () {}); }
 })();
 </script>
