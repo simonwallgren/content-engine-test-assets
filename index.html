@@ -206,7 +206,7 @@ button.chip.av { text-decoration: line-through; text-decoration-thickness: 1px }
   var fil = { akt: "alla", mat: "betyg", klader: "alla", butik: "mat", moske: "alla", hem: "alla" };
   var vald = null, map = null, mark = {}, ring = {};
   function el(t, cls, txt) { var e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  var kokVal = "", matFore = null;
+  var kokVal = "";
   function syns(p) { var f = fil[p.cat]; if (p.cat === "mat" && kokVal && !(p.kg && p.kg.indexOf(kokVal) >= 0)) return false; return f !== "av" && (f === "alla" || (!!p.g && p.g.indexOf(f) >= 0)); }
   function tal(x) { return String(x).replace(".", ","); }
   function tusen(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
@@ -225,7 +225,7 @@ button.chip.av { text-decoration: line-through; text-decoration-thickness: 1px }
       var s = $("f-" + c);
       Array.prototype.forEach.call(s.options, function (o) {
         if (o.value === "av") return;
-        var n = DATA.filter(function (p) { return p.cat === c && (o.value === "alla" || (p.g && p.g.indexOf(o.value) >= 0)); }).length;
+        var n = DATA.filter(function (p) { return p.cat === c && (o.value === "alla" || (p.g && p.g.indexOf(o.value) >= 0)) && (c !== "mat" || !kokVal || (p.kg && p.kg.indexOf(kokVal) >= 0)); }).length;
         o.textContent = o.textContent.replace(/ \(\d+\)$/, "") + " (" + n + ")";
       });
     });
@@ -349,16 +349,15 @@ button.chip.av { text-decoration: line-through; text-decoration-thickness: 1px }
   });
   ["mat", "klader", "butik"].forEach(function (c) { var s = $("f-" + c); s.value = fil[c]; s.onchange = function () { fil[c] = s.value; filterAndrat(c); }; });
 
-  /* Filter på kök: en rund knapp bredvid glödlampan. Ett valt kök visar alla matställen med det köket. */
+  /* Filter på kök: en rund knapp bredvid glödlampan. Valet under Mat går före: köket snävar in inom det. */
   var KOK = [["", "Alla kök"], ["ital", "Italienskt och pizza"], ["kap", "Kapverdiskt och afrikanskt"], ["fisk", "Fisk och skaldjur"], ["asien", "Asiatiskt och indiskt"],
     ["kafe2", "Kafé, glass och frukost"], ["snabb", "Hamburgare och snabbmat"], ["veg", "Vegetariskt finns"], ["okant", "Okänt kök"]];
   var kokKnapp = $("kokKnapp"), kokval = $("kokval"), kokChip = $("kokChip");
   function visaKokval(v) { if (v) ritaKokval(); kokval.hidden = !v; kokKnapp.setAttribute("aria-expanded", v ? "true" : "false"); }
   function valjKok(v) {
-    if (v && !kokVal) matFore = fil.mat;
     kokVal = v;
-    if (v) { fil.mat = "alla"; } else if (matFore) { fil.mat = matFore; matFore = null; }
-    $("f-mat").value = fil.mat;
+    if (v && fil.mat === "av") { fil.mat = "alla"; $("f-mat").value = "alla"; }  /* dold mat visas igen, annars syns inget */
+    raknare();
     kokKnapp.classList.toggle("aktiv", !!v);
     var namn = ""; KOK.forEach(function (k) { if (k[0] === v) namn = k[1]; });
     kokChip.hidden = !v; kokChip.textContent = v ? "Kök: " + namn + "  ×" : ""; kokChip.setAttribute("aria-label", v ? "Ta bort filtret på kök: " + namn : "");
@@ -367,17 +366,17 @@ button.chip.av { text-decoration: line-through; text-decoration-thickness: 1px }
   function ritaKokval() {
     kokval.textContent = ""; kokval.appendChild(el("h3", null, "Kök"));
     KOK.forEach(function (k) {
-      var n = DATA.filter(function (p) { return p.cat === "mat" && (!k[0] || (p.kg && p.kg.indexOf(k[0]) >= 0)); }).length;
-      if (!n) return;
+      var f = fil.mat, n = DATA.filter(function (p) { return p.cat === "mat" && (f === "alla" || f === "av" || (p.g && p.g.indexOf(f) >= 0)) && (!k[0] || (p.kg && p.kg.indexOf(k[0]) >= 0)); }).length;
+      if (!n && kokVal !== k[0]) return;
       var b = el("button", null, k[1]); b.type = "button"; b.setAttribute("aria-pressed", kokVal === k[0] ? "true" : "false"); b.appendChild(el("b", null, n));
       b.onclick = function () { valjKok(k[0]); visaKokval(false); };
       kokval.appendChild(b);
     });
-    kokval.appendChild(el("p", null, "Ett valt kök visar alla matställen med det köket, även utan betyg."));
+    var so = $("f-mat"), nu = fil.mat === "av" ? "alla" : so.options[so.selectedIndex].textContent.replace(/^Mat: /, "").replace(/ \(\d+\)$/, "");
+    kokval.appendChild(el("p", null, "Köket väljs inom det du har valt under Mat (nu: " + nu + "). Byt där för att se fler eller färre."));
   }
   kokKnapp.onclick = function () { visaKokval(kokval.hidden); };
   kokChip.onclick = function () { valjKok(""); };
-  $("f-mat").addEventListener("change", function () { if (kokVal) matFore = null; });
 
   /* Förslag för dagen: ett dagsprogram ur platserna på kartan. Räknas ut i telefonen, så det fungerar utan nät. */
   var forslag = $("forslag"), forslagKnapp = $("forslagKnapp"), K = {}, gjort = {}, dagTyp = "nara", dagVal = 0, forra = {}, forraTur = "";
